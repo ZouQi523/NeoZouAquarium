@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NeoZou的水族馆 · NeoZou Aquarium</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="tank" aria-label="热带海水鱼缸，拖动旋转，滚轮或双指缩放，轻点投喂" tabindex="0"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-food" viewBox="0 0 24 24"><path d="m4 9 6-6 8 8-6 6zM3 10l8 8m2-7 3-3M17 16h.1M21 18h.1M16 21h.1"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 2 8M3.5 4.5V10H9"/><circle cx="12" cy="12" r="2.4"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+</svg>
+<header><div class="brand"><svg viewBox="0 0 44 44" class="logo"><path d="M4 22Q16 4 31 19L40 12 37 22 40 32 31 25Q16 40 4 22Z"/><path d="M15 13q9 9 0 18m6-17q9 8 0 16"/><circle cx="11.5" cy="21" r="1" fill="currentColor" stroke="none"/></svg><div><strong>浅礁</strong><small>NEOZOU AQUARIUM</small></div></div>
+<div class="tools"><button id="vr" hidden title="进入海底环廊 VR">进入 VR</button><button id="switch" title="切换展区">观景墙</button><button id="settings" aria-label="声音、画质与操作" title="声音、画质与操作" aria-expanded="false" aria-controls="panel"><svg><use href="#i-tune"/></svg></button><button id="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button></div></header>
+<section id="panel" hidden><div id="walkSettings"><h2>环廊位置</h2><div class="route"><svg viewBox="0 0 80 80" aria-label="环形步道当前位置"><circle cx="40" cy="40" r="30" stroke="#355361" stroke-width="8"/><circle cx="40" cy="40" r="30" stroke="#82d6d9" stroke-dasharray="1 6.854"/><path d="M40 4v12" stroke="white"/><g id="marker"><circle cx="40" cy="10" r="5" fill="#88f6d8" stroke="#08272f"/><path d="M49 7l4 4-5 2" stroke="#88f6d8"/></g></svg><output id="distance"></output></div></div><h2>声音</h2>
+<div class="sound-controls"><button id="mute">静音</button><input id="volume" aria-label="游戏音量" type="range" min="0" max="100" value="76"><span id="volumeLabel">76%</span></div>
+<output id="audioStatus" aria-live="polite"></output>
+<h2>画质</h2><div id="choices"><button data-mode="auto">自动</button><button data-mode="high">高清</button><button data-mode="low">流畅</button></div><output id="stats"></output><h2>操作</h2><p id="help">拖动旋转，滚轮或双指缩放。轻点缸内任意位置，从上方投喂。</p><p id="vrHelp" hidden>VR 手柄：左摇杆行走，右摇杆分段转向，按下右摇杆复位，B 键退出。无手柄时可左手捏合拖动手掌移动；也可双手握拳只伸食指，像两条腿一样交替上下摆动，沿两根食指夹角的平分方向前进，停摆后停步。潜水时左手捏合上下移动可升降。右手捏合用食指尖画图，松开施法；收起右食指后，拇指与中指捏合可下龟、返回环廊或回入口。退出 VR 使用浏览器控制。</p><p>空格暂停或继续，R 复位，M 静音，H 隐藏或显示界面。</p></section>
+<div id="walking" hidden><div id="walkHint"><b>W A S D</b>  行走　·　拖动环视　·　Shift 快走</div><div id="stick" role="group" aria-label="拖动摇杆行走"><span></span></div></div>
+<nav aria-label="鱼缸控制"><button id="follow" aria-pressed="false">看鲨鱼</button><button id="turtle" hidden aria-pressed="false">看海龟</button><button id="ray" hidden aria-pressed="false">看鹰鳐</button><button id="jelly" hidden aria-pressed="false">看水母</button><button id="focus">近观</button><button id="feed"><svg><use href="#i-food"/></svg>投喂</button><button id="pause"><svg><use href="#i-pause"/></svg><span>暂停</span></button><button id="reset"><svg><use href="#i-home"/></svg>复位</button></nav>
+<div id="status" role="status">正在布置水族馆…</div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
